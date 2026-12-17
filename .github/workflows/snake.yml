@@ -1,15 +1,24 @@
-
-name: Generate Contribution Snake
+name: Real-Time Dashboard & Contribution Snake
 
 on:
   schedule:
-    - cron: "0 0 * * *"
+    # Staggered 10-minute schedule off :00/:30 rush minutes to avoid GitHub Actions queue delays
+    - cron: "4,14,24,34,44,54 * * * *"
 
   workflow_dispatch:
+
+  repository_dispatch:
+    types:
+      - update-snake
+      - update-dashboard
 
   push:
     branches:
       - main
+
+concurrency:
+  group: dashboard-sync-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   generate:
@@ -20,18 +29,51 @@ jobs:
       contents: write
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: sridhantDalai
+          github_token: ${{ secrets.GH_PAT || github.token }}
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+            dist/github-snake.svg?palette=github-light&color_snake=#6366f1&color_dots=#ebedf0,#9be9a8,#40c463,#30a14e,#216e39
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#7aa2f7&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
 
-      - name: Publish snake animation
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+      - name: Generate real-time telemetry SVGs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: python .github/scripts/generate_dashboard.py --username sridhantDalai --out-dir dist
+
+      - name: Check for contribution or activity changes
+        id: diff
+        run: |
+          git fetch origin +refs/heads/output:refs/remotes/origin/output --depth=1 || true
+          prev_state=$(git show origin/output:dashboard-state.sha256 2>/dev/null || echo "")
+          curr_state=$(cat dist/dashboard-state.sha256)
+          prev_snake=$(git show origin/output:github-snake-dark.svg 2>/dev/null | sha256sum | awk '{print $1}' || echo "")
+          curr_snake=$(sha256sum dist/github-snake-dark.svg | awk '{print $1}')
+
+          if [[ "${{ github.event_name }}" != "schedule" ]] || [[ "$prev_state" != "$curr_state" ]] || [[ "$prev_snake" != "$curr_snake" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish dashboard assets to output branch
+        if: steps.diff.outputs.changed == 'true'
+        uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
+          jekyll: false
+          commit_message: "chore(sync): update real-time snake & telemetry [skip ci]"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
