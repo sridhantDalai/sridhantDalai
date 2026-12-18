@@ -149,20 +149,12 @@ def _fetch_graphql(username: str, token: str) -> dict[str, Any]:
 
 
 def _fetch_contributions_fallback(username: str) -> tuple[int, list[dict[str, Any]]]:
-    """Parse GitHub's public contributions fragment when no API token is set."""
-    today_ist = dt.datetime.now(IST).date()
-    from_date = (today_ist - dt.timedelta(days=365)).isoformat()
-    to_date = (today_ist + dt.timedelta(days=1)).isoformat()
-    url = f"https://github.com/users/{username}/contributions?from={from_date}&to={to_date}"
+    """Parse GitHub's rolling 53-week contributions calendar fragment."""
+    url = f"https://github.com/users/{username}/contributions"
     _, content = _http_request(url)
 
-    total_match = re.search(r"([\d,]+)\s+contributions\s+in", content)
-    total = int(total_match.group(1).replace(",", "")) if total_match else 0
+    total_match = re.search(r"([\d,]+)\s+contributions?\s+in", content)
 
-    cell_pattern = re.compile(
-        r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="(contribution-day-component-\d+-\d+)"[^>]*data-level="(\d)"'
-        r'|id="(contribution-day-component-\d+-\d+)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"'
-    )
     tooltip_pattern = re.compile(
         r'<tool-tip[^>]*for="(contribution-day-component-\d+-\d+)"[^>]*>([^<]+)</tool-tip>'
     )
@@ -174,16 +166,30 @@ def _fetch_contributions_fallback(username: str) -> tuple[int, list[dict[str, An
 
     level_fallback = {0: 0, 1: 1, 2: 3, 3: 6, 4: 10}
     days_map: dict[str, dict[str, Any]] = {}
-    for m in cell_pattern.finditer(content):
-        date_str = m.group(1) or m.group(4)
-        cid = m.group(2) or m.group(5)
-        level = int(m.group(3) or m.group(6))
+    for td_m in re.finditer(r"<td\b[^>]*\bContributionCalendar-day\b[^>]*>", content):
+        td = td_m.group(0)
+        date_m = re.search(r'\bdata-date="(\d{4}-\d{2}-\d{2})"', td)
+        level_m = re.search(r'\bdata-level="(\d)"', td)
+        if not date_m or not level_m:
+            continue
+        date_str = date_m.group(1)
+        level = int(level_m.group(1))
+        id_m = re.search(r'\bid="(contribution-day-component-\d+-\d+)"', td)
+        cid = id_m.group(1) if id_m else ""
         count = counts_by_id.get(cid, level_fallback.get(level, level))
         if level > 0 and count == 0:
             count = level
         days_map[date_str] = {"date": date_str, "count": count, "level": level}
 
+    if not days_map:
+        raise RuntimeError(f"No contribution cells found in HTML for {username}")
+
     days = [days_map[k] for k in sorted(days_map)]
+    total = (
+        int(total_match.group(1).replace(",", ""))
+        if total_match
+        else sum(d["count"] for d in days)
+    )
     return total, days
 
 
@@ -345,34 +351,59 @@ def _fetch_recent_activity(username: str, token: str | None) -> tuple[int, list[
     return public_repos, items[:4]
 
 
-def collect_telemetry(username: str, token: str | None) -> dict[str, Any]:
+def collect_telemetry(
+    username: str, token: str | None, *, gh_pat: str | None = None
+) -> dict[str, Any]:
     """Gather contribution calendar, streak KPIs, and recent activity."""
-    days: list[dict[str, Any]] = []
-    total_365 = 0
+    fb_days: list[dict[str, Any]] = []
+    fb_total = 0
+    try:
+        fb_total, fb_days = _fetch_contributions_fallback(username)
+    except Exception:
+        fb_days = []
+
+    gql_days: list[dict[str, Any]] = []
+    gql_total = 0
     public_repos = 0
 
-    if token:
+    cal_token = gh_pat or (token if not fb_days else None)
+    if cal_token:
         try:
-            gql_user = _fetch_graphql(username, token)
+            gql_user = _fetch_graphql(username, cal_token)
             public_repos = int(gql_user["repositories"]["totalCount"])
             cal = gql_user["contributionsCollection"]["contributionCalendar"]
-            total_365 = int(cal["totalContributions"])
+            gql_total = int(cal["totalContributions"])
             for week in cal["weeks"]:
                 for d in week["contributionDays"]:
-                    days.append(
+                    gql_days.append(
                         {
                             "date": d["date"],
                             "count": int(d["contributionCount"]),
                         }
                     )
-            days.sort(key=lambda d: d["date"])
+            gql_days.sort(key=lambda d: d["date"])
         except Exception:
-            days = []
+            gql_days = []
+
+    if gql_days and fb_days:
+        gql_map = {d["date"]: d["count"] for d in gql_days}
+        fb_map = {d["date"]: d["count"] for d in fb_days}
+        common = set(gql_map) & set(fb_map)
+        gql_common = sum(gql_map[k] for k in common)
+        fb_common = sum(fb_map[k] for k in common)
+        if gql_common >= fb_common:
+            total_365, days = gql_total, gql_days
+        else:
+            total_365, days = fb_total, fb_days
+    elif fb_days:
+        total_365, days = fb_total, fb_days
+    else:
+        total_365, days = gql_total, gql_days
 
     if not days:
-        total_365, days = _fetch_contributions_fallback(username)
+        raise RuntimeError(f"Unable to fetch contribution calendar for {username}")
 
-    fetched_repos, recent_items = _fetch_recent_activity(username, token)
+    fetched_repos, recent_items = _fetch_recent_activity(username, gh_pat or token)
     if public_repos == 0:
         public_repos = fetched_repos
 
@@ -648,11 +679,12 @@ def main() -> None:
     parser.add_argument("--out-dir", default="dist")
     args = parser.parse_args()
 
-    token = os.getenv("GH_PAT") or os.getenv("GITHUB_TOKEN") or None
+    gh_pat = os.getenv("GH_PAT") or None
+    token = gh_pat or os.getenv("GITHUB_TOKEN") or None
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    data = collect_telemetry(args.username, token)
+    data = collect_telemetry(args.username, token, gh_pat=gh_pat)
     for theme in ("dark", "light"):
         svg_text = render_telemetry_svg(data, theme)
         (out_dir / f"live-telemetry-{theme}.svg").write_text(svg_text, encoding="utf-8")
