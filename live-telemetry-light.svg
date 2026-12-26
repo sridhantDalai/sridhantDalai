@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Real-time GitHub telemetry for sridhantDalai">
+  <defs>
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f6f8fc"/>
+    </linearGradient>
+    <linearGradient id="wave-line-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="wave-area-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .hdr-title { font: 700 12px 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: 0.9px; }
+    .hdr-pill { font: 600 10px 'SFMono-Regular', Consolas, monospace; }
+    .hdr-sync { font: 500 10.5px 'SFMono-Regular', Consolas, monospace; }
+    .kpi-label { font: 700 9.5px 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.7px; }
+    .kpi-val { font: 700 22px 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .kpi-sub { font: 500 10.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .panel-title { font: 700 10.5px 'SFMono-Regular', Consolas, monospace; letter-spacing: 0.7px; }
+    .axis { font: 500 9.5px 'SFMono-Regular', Consolas, monospace; }
+    .row-repo { font: 700 11px 'SFMono-Regular', Consolas, monospace; }
+    .row-sub { font: 500 10px 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .row-ts { font: 500 9.5px 'SFMono-Regular', Consolas, monospace; }
+    @keyframes pulseRing {
+      0% { r: 4.5; opacity: 0.85; }
+      75% { r: 10; opacity: 0; }
+      100% { r: 10; opacity: 0; }
+    }
+    .ping { animation: pulseRing 2.2s cubic-bezier(0.2, 0.8, 0.4, 1) infinite; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="879" height="339" rx="14" fill="url(#bg-light)" stroke="#d0d7de"/>
+
+  <!-- Header -->
+  <circle cx="30" cy="25" r="4.5" fill="#16a34a"/>
+  <circle cx="30" cy="25" r="4.5" fill="#16a34a" class="ping"/>
+  <text x="44" y="29" class="hdr-title" fill="#1f2328">LIVE MISSION TELEMETRY</text>
+  <rect x="220" y="15" width="166" height="20" rx="10" fill="#eef2ff" stroke="#dce2ea"/>
+  <text x="303" y="28.5" text-anchor="middle" class="hdr-pill" fill="#0284c7">NIT PATNA · ML LEAD</text>
+  <text x="856" y="29" text-anchor="end" class="hdr-sync" fill="#6e7781">SYNCED · 26 Dec 2026 · 08:52 IST</text>
+  <line x1="24" y1="48" x2="856" y2="48" stroke="#e5e9f0" stroke-width="1"/>
+
+  <!-- KPI Cards -->
+  <rect x="24" y="62" width="199" height="66" rx="10" fill="#ffffff" stroke="#dce2ea"/><rect x="24" y="62" width="4" height="66" rx="2" fill="#2563eb"/><text x="40" y="81" class="kpi-label" fill="#6e7781">365D CONTRIBUTIONS</text><text x="40" y="106" class="kpi-val" fill="#1f2328">2775</text><text x="40" y="121" class="kpi-sub" fill="#4c566a">283 active days</text><rect x="235" y="62" width="199" height="66" rx="10" fill="#ffffff" stroke="#dce2ea"/><rect x="235" y="62" width="4" height="66" rx="2" fill="#ea580c"/><text x="251" y="81" class="kpi-label" fill="#6e7781">CURRENT STREAK</text><text x="251" y="106" class="kpi-val" fill="#1f2328">0d</text><text x="251" y="121" class="kpi-sub" fill="#4c566a">Best: 16d streak</text><rect x="446" y="62" width="199" height="66" rx="10" fill="#ffffff" stroke="#dce2ea"/><rect x="446" y="62" width="4" height="66" rx="2" fill="#16a34a"/><text x="462" y="81" class="kpi-label" fill="#6e7781">LAST 30 DAYS</text><text x="462" y="106" class="kpi-val" fill="#1f2328">202</text><text x="462" y="121" class="kpi-sub" fill="#4c566a">Today: 0 · 7D: 1</text><rect x="657" y="62" width="199" height="66" rx="10" fill="#ffffff" stroke="#dce2ea"/><rect x="657" y="62" width="4" height="66" rx="2" fill="#7c3aed"/><text x="673" y="81" class="kpi-label" fill="#6e7781">PUBLIC REPOS</text><text x="673" y="106" class="kpi-val" fill="#1f2328">28</text><text x="673" y="121" class="kpi-sub" fill="#4c566a">Active: expresooRemake</text>
+
+  <!-- Left Panel: 30-Day Contribution Pulse -->
+  <rect x="24" y="142" width="416" height="180" rx="10" fill="#ffffff" stroke="#dce2ea"/>
+  <text x="42" y="164" class="panel-title" fill="#4c566a">30-DAY CONTRIBUTION PULSE</text>
+  <rect x="314" y="151" width="110" height="18" rx="9" fill="#eef2ff"/>
+  <text x="369" y="163.5" text-anchor="middle" class="axis" fill="#7c3aed">Peak: 22 (12-18)</text>
+
+  <line x1="42" y1="192" x2="422" y2="192" stroke="#eaeef4" stroke-dasharray="3,3"/>
+  <line x1="42" y1="239" x2="422" y2="239" stroke="#eaeef4" stroke-dasharray="3,3"/>
+  <line x1="42" y1="286" x2="422" y2="286" stroke="#eaeef4"/>
+
+  <path d="M 42.0 286.0 C 48.6 286.0, 48.6 251.8, 55.1 251.8 C 61.7 251.8, 61.7 209.1, 68.2 209.1 C 74.8 209.1, 74.8 247.5, 81.3 247.5 C 87.9 247.5, 87.9 221.9, 94.4 221.9 C 101.0 221.9, 101.0 213.4, 107.5 213.4 C 114.1 213.4, 114.1 243.3, 120.6 243.3 C 127.2 243.3, 127.2 281.7, 133.7 281.7 C 140.3 281.7, 140.3 286.0, 146.8 286.0 C 153.4 286.0, 153.4 247.5, 159.9 247.5 C 166.5 247.5, 166.5 286.0, 173.0 286.0 C 179.6 286.0, 179.6 221.9, 186.1 221.9 C 192.7 221.9, 192.7 204.8, 199.2 204.8 C 205.8 204.8, 205.8 286.0, 212.3 286.0 C 218.9 286.0, 218.9 247.5, 225.4 247.5 C 232.0 247.5, 232.0 247.5, 238.6 247.5 C 245.1 247.5, 245.1 286.0, 251.7 286.0 C 258.2 286.0, 258.2 213.4, 264.8 213.4 C 271.3 213.4, 271.3 286.0, 277.9 286.0 C 284.4 286.0, 284.4 256.1, 291.0 256.1 C 297.5 256.1, 297.5 234.7, 304.1 234.7 C 310.6 234.7, 310.6 192.0, 317.2 192.0 C 323.7 192.0, 323.7 268.9, 330.3 268.9 C 336.8 268.9, 336.8 281.7, 343.4 281.7 C 349.9 281.7, 349.9 286.0, 356.5 286.0 C 363.0 286.0, 363.0 286.0, 369.6 286.0 C 376.1 286.0, 376.1 286.0, 382.7 286.0 C 389.2 286.0, 389.2 286.0, 395.8 286.0 C 402.3 286.0, 402.3 286.0, 408.9 286.0 C 415.4 286.0, 415.4 286.0, 422.0 286.0 L 422.0 286.0 L 42.0 286.0 Z" fill="url(#wave-area-light)"/>
+  <path d="M 42.0 286.0 C 48.6 286.0, 48.6 251.8, 55.1 251.8 C 61.7 251.8, 61.7 209.1, 68.2 209.1 C 74.8 209.1, 74.8 247.5, 81.3 247.5 C 87.9 247.5, 87.9 221.9, 94.4 221.9 C 101.0 221.9, 101.0 213.4, 107.5 213.4 C 114.1 213.4, 114.1 243.3, 120.6 243.3 C 127.2 243.3, 127.2 281.7, 133.7 281.7 C 140.3 281.7, 140.3 286.0, 146.8 286.0 C 153.4 286.0, 153.4 247.5, 159.9 247.5 C 166.5 247.5, 166.5 286.0, 173.0 286.0 C 179.6 286.0, 179.6 221.9, 186.1 221.9 C 192.7 221.9, 192.7 204.8, 199.2 204.8 C 205.8 204.8, 205.8 286.0, 212.3 286.0 C 218.9 286.0, 218.9 247.5, 225.4 247.5 C 232.0 247.5, 232.0 247.5, 238.6 247.5 C 245.1 247.5, 245.1 286.0, 251.7 286.0 C 258.2 286.0, 258.2 213.4, 264.8 213.4 C 271.3 213.4, 271.3 286.0, 277.9 286.0 C 284.4 286.0, 284.4 256.1, 291.0 256.1 C 297.5 256.1, 297.5 234.7, 304.1 234.7 C 310.6 234.7, 310.6 192.0, 317.2 192.0 C 323.7 192.0, 323.7 268.9, 330.3 268.9 C 336.8 268.9, 336.8 281.7, 343.4 281.7 C 349.9 281.7, 349.9 286.0, 356.5 286.0 C 363.0 286.0, 363.0 286.0, 369.6 286.0 C 376.1 286.0, 376.1 286.0, 382.7 286.0 C 389.2 286.0, 389.2 286.0, 395.8 286.0 C 402.3 286.0, 402.3 286.0, 408.9 286.0 C 415.4 286.0, 415.4 286.0, 422.0 286.0" fill="none" stroke="url(#wave-line-light)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="55.1" cy="251.8" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="68.2" cy="209.1" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="81.3" cy="247.5" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="94.4" cy="221.9" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="107.5" cy="213.4" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="120.6" cy="243.3" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="133.7" cy="281.7" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="159.9" cy="247.5" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="186.1" cy="221.9" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="199.2" cy="204.8" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="225.4" cy="247.5" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="238.6" cy="247.5" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="264.8" cy="213.4" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="291.0" cy="256.1" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="304.1" cy="234.7" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="317.2" cy="192.0" r="4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/><circle cx="330.3" cy="268.9" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/><circle cx="343.4" cy="281.7" r="2.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+
+  <text x="42" y="307" class="axis" fill="#6e7781">30d ago</text>
+  <text x="232" y="307" text-anchor="middle" class="axis" fill="#6e7781">15d ago</text>
+  <text x="422" y="307" text-anchor="end" class="axis" fill="#0284c7">Today (0)</text>
+
+  <!-- Right Panel: Real-Time Activity Stream -->
+  <rect x="454" y="142" width="402" height="180" rx="10" fill="#ffffff" stroke="#dce2ea"/>
+  <text x="472" y="164" class="panel-title" fill="#4c566a">REAL-TIME ACTIVITY STREAM</text>
+  <rect x="762" y="151" width="76" height="18" rx="9" fill="#eef2ff"/>
+  <text x="800" y="163.5" text-anchor="middle" class="axis" fill="#16a34a">AUTO-SYNC</text>
+
+  <circle cx="477" cy="184" r="3.5" fill="#16a34a"/><text x="490" y="188" class="row-repo" fill="#2563eb">expresooRemake</text><text x="490" y="201" class="row-sub" fill="#4c566a">Pushed new commits</text><text x="838" y="191" text-anchor="end" class="row-ts" fill="#6e7781">Dec 20 · 17:48 IST</text><line x1="472" y1="208" x2="838" y2="208" stroke="#eaeef4" stroke-width="1"/><circle cx="477" cy="217" r="3.5" fill="#16a34a"/><text x="490" y="221" class="row-repo" fill="#2563eb">expresooRemake</text><text x="490" y="234" class="row-sub" fill="#4c566a">Update Expresso NITP frontend wit…</text><text x="838" y="224" text-anchor="end" class="row-ts" fill="#6e7781">Dec 20 · 17:48 IST</text><line x1="472" y1="241" x2="838" y2="241" stroke="#eaeef4" stroke-width="1"/><circle cx="477" cy="250" r="3.5" fill="#0284c7"/><text x="490" y="254" class="row-repo" fill="#2563eb">expresooRemake</text><text x="490" y="267" class="row-sub" fill="#4c566a">Created branch</text><text x="838" y="257" text-anchor="end" class="row-ts" fill="#6e7781">Dec 19 · 19:03 IST</text><line x1="472" y1="274" x2="838" y2="274" stroke="#eaeef4" stroke-width="1"/><circle cx="477" cy="283" r="3.5" fill="#16a34a"/><text x="490" y="287" class="row-repo" fill="#2563eb">portfolio</text><text x="490" y="300" class="row-sub" fill="#4c566a">Improve text contrast across the…</text><text x="838" y="290" text-anchor="end" class="row-ts" fill="#6e7781">Dec 19 · 01:32 IST</text>
+</svg>
